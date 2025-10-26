@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  sia:
+    build: ./backend
+    container_name: sia-assistant
+    ports:
+      - "8000:8000"   # expose FastAPI port
+    volumes:
+      - ./backend:/app
+      - ./models:/models
+    # devices:
+    #   - "/dev/snd:/dev/snd"   # allows audio access (Linux/mac only)
+    stdin_open: true
+    tty: true
